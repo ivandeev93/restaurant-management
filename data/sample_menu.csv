@@ -1,0 +1,21 @@
+name,description,price,category,is_available,is_vegetarian,is_vegan,is_gluten_free,calories,prep_time_minutes
+"Caesar Salad","Crisp romaine lettuce with parmesan cheese, croutons, and Caesar dressing",12.99,Soups & Salads,TRUE,TRUE,FALSE,FALSE,320,15
+"Margherita Pizza","Classic pizza with tomato sauce, mozzarella, and fresh basil",16.99,Pasta & Pizza,TRUE,TRUE,FALSE,FALSE,580,25
+"Grilled Salmon","Atlantic salmon fillet grilled to perfection with lemon herb sauce",24.99,Seafood,TRUE,FALSE,FALSE,TRUE,420,20
+"Beef Tenderloin","8oz prime beef tenderloin with garlic mashed potatoes and seasonal vegetables",32.99,Meat & Poultry,TRUE,FALSE,FALSE,TRUE,650,30
+"Mushroom Risotto","Creamy arborio rice with wild mushrooms and truffle oil",19.99,Vegetarian,TRUE,TRUE,FALSE,TRUE,480,35
+"Buffalo Wings","Crispy chicken wings tossed in buffalo sauce with celery sticks",14.99,Appetizers,TRUE,FALSE,FALSE,TRUE,520,18
+"Tomato Basil Soup","Fresh tomato soup with basil and a hint of cream",8.99,Soups & Salads,TRUE,TRUE,FALSE,TRUE,180,12
+"Fish and Chips","Beer-battered cod with crispy fries and tartar sauce",18.99,Main Courses,TRUE,FALSE,FALSE,FALSE,780,22
+"Quinoa Bowl","Nutritious quinoa with roasted vegetables and tahini dressing",15.99,Vegetarian,TRUE,TRUE,TRUE,TRUE,380,15
+"Chocolate Lava Cake","Warm chocolate cake with molten center and vanilla ice cream",8.99,Desserts,TRUE,TRUE,FALSE,FALSE,520,10
+"Iced Coffee","Cold brew coffee served over ice with your choice of milk",4.99,Beverages,TRUE,TRUE,TRUE,TRUE,25,2
+"Green Smoothie","Spinach, apple, banana, and coconut water blend",7.99,Beverages,TRUE,TRUE,TRUE,TRUE,150,5
+"Stuffed Mushrooms","Button mushrooms filled with herbs, breadcrumbs, and cheese",11.99,Appetizers,TRUE,TRUE,FALSE,FALSE,280,20
+"Lobster Bisque","Rich and creamy lobster soup with a touch of sherry",16.99,Soups & Salads,TRUE,FALSE,FALSE,TRUE,320,15
+"Chicken Parmesan","Breaded chicken breast with marinara sauce and melted mozzarella",21.99,Main Courses,TRUE,FALSE,FALSE,FALSE,690,28
+"Vegan Buddha Bowl","Quinoa, roasted vegetables, chickpeas, and tahini dressing",17.99,Vegetarian,TRUE,TRUE,TRUE,TRUE,450,20
+"Tiramisu","Classic Italian dessert with ladyfingers, mascarpone, and espresso",9.99,Desserts,TRUE,TRUE,FALSE,FALSE,380,5
+"Fresh Orange Juice","Freshly squeezed orange juice",5.99,Beverages,TRUE,TRUE,TRUE,TRUE,120,3
+"Shrimp Scampi","Jumbo shrimp in garlic white wine sauce over linguine",23.99,Seafood,TRUE,FALSE,FALSE,FALSE,540,25
+"Vegetable Stir Fry","Seasonal vegetables stir-fried in ginger soy sauce",14.99,Vegetarian,TRUE,TRUE,TRUE,TRUE,320,15

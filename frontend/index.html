@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Management System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-utensils"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>RestaurantOS</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="menu">
+                    <i class="fas fa-book-open"></i>
+                    Menu
+                </button>
+                <button class="nav-btn" data-tab="categories">
+                    <i class="fas fa-tags"></i>
+                    Categories
+                </button>
+                <button class="nav-btn" data-tab="admin">
+                    <i class="fas fa-cog"></i>
+                    Admin
+                </button>
+                <button class="nav-btn" data-tab="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    Analytics
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Menu Tab -->
+            <div id="menu-tab" class="tab-content active">
+                <div class="tab-header">
+                    <h2><i class="fas fa-book-open"></i> Restaurant Menu</h2>
+                    <div class="search-filters">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="menuSearch" placeholder="Search menu items...">
+                        </div>
+                        <div class="filter-group">
+                            <select id="categoryFilter">
+                                <option value="">All Categories</option>
+                            </select>
+                            <div class="dietary-filters">
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" id="vegetarianFilter">
+                                    <span>🌱 Vegetarian</span>
+                                </label>
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" id="veganFilter">
+                                    <span>🌿 Vegan</span>
+                                </label>
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" id="glutenFreeFilter">
+                                    <span>🌾 Gluten-Free</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Menu items will be loaded here -->
+                </div>
+                
+                <div class="pagination" id="menuPagination">
+                    <!-- Pagination controls will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Categories Tab -->
+            <div id="categories-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-tags"></i> Menu Categories</h2>
+                    <button class="btn btn-primary" onclick="showAddCategoryModal()">
+                        <i class="fas fa-plus"></i> Add Category
+                    </button>
+                </div>
+                
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div id="admin-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-cog"></i> Administration</h2>
+                </div>
+                
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-plus-circle"></i> Add Menu Item</h3>
+                        <p>Create new menu items for your restaurant</p>
+                        <button class="btn btn-primary" onclick="showAddMenuItemModal()">
+                            <i class="fas fa-plus"></i> Add Item
+                        </button>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <h3><i class="fas fa-upload"></i> Import Menu</h3>
+                        <p>Import menu items from CSV file</p>
+                        <div class="file-upload">
+                            <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+                            <button class="btn btn-secondary" onclick="document.getElementById('csvFileInput').click()">
+                                <i class="fas fa-file-csv"></i> Choose CSV File
+                            </button>
+                            <span id="selectedFileName"></span>
+                        </div>
+                        <button class="btn btn-primary" onclick="importCSV()" id="importBtn" disabled>
+                            <i class="fas fa-upload"></i> Import
+                        </button>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <h3><i class="fas fa-download"></i> Export Menu</h3>
+                        <p>Download your menu as CSV file</p>
+                        <div class="export-options">
+                            <select id="exportCategoryFilter">
+                                <option value="">All Categories</option>
+                            </select>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" id="exportAvailableOnly" checked>
+                                <span>Available items only</span>
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" onclick="exportCSV()">
+                            <i class="fas fa-download"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-chart-bar"></i> Analytics</h2>
+                </div>
+                
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Statistics will be loaded here -->
+                </div>
+                
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <h3>Menu Items by Category</h3>
+                        <div class="category-chart" id="categoryChart">
+                            <!-- Category distribution chart will be here -->
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Price Distribution</h3>
+                        <div class="price-chart" id="priceChart">
+                            <!-- Price distribution will be here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <!-- Add Menu Item Modal -->
+    <div id="addMenuItemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Add New Menu Item</h3>
+                <button class="close-btn" onclick="closeModal('addMenuItemModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addMenuItemForm">
+                <div class="form-group">
+                    <label for="itemName">Name *</label>
+                    <input type="text" id="itemName" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemDescription">Description</label>
+                    <textarea id="itemDescription" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemPrice">Price * ($)</label>
+                        <input type="number" id="itemPrice" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemCategory">Category *</label>
+                        <select id="itemCategory" required>
+                            <!-- Categories will be populated here -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemCalories">Calories</label>
+                        <input type="number" id="itemCalories" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="itemPrepTime">Prep Time (minutes)</label>
+                        <input type="number" id="itemPrepTime" min="0">
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="itemAvailable" checked>
+                        <span>Available</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="itemVegetarian">
+                        <span>🌱 Vegetarian</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="itemVegan">
+                        <span>🌿 Vegan</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="itemGlutenFree">
+                        <span>🌾 Gluten-Free</span>
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addMenuItemModal')">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Menu Item Modal -->
+    <div id="editMenuItemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Menu Item</h3>
+                <button class="close-btn" onclick="closeModal('editMenuItemModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editMenuItemForm">
+                <input type="hidden" id="editItemId">
+                <div class="form-group">
+                    <label for="editItemName">Name *</label>
+                    <input type="text" id="editItemName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editItemDescription">Description</label>
+                    <textarea id="editItemDescription" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editItemPrice">Price * ($)</label>
+                        <input type="number" id="editItemPrice" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemCategory">Category *</label>
+                        <select id="editItemCategory" required>
+                            <!-- Categories will be populated here -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editItemCalories">Calories</label>
+                        <input type="number" id="editItemCalories" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemPrepTime">Prep Time (minutes)</label>
+                        <input type="number" id="editItemPrepTime" min="0">
+                    </div>
+                </div>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="editItemAvailable">
+                        <span>Available</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="editItemVegetarian">
+                        <span>🌱 Vegetarian</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="editItemVegan">
+                        <span>🌿 Vegan</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="editItemGlutenFree">
+                        <span>🌾 Gluten-Free</span>
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-danger" onclick="deleteMenuItem()">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editMenuItemModal')">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div id="addCategoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-tag"></i> Add New Category</h3>
+                <button class="close-btn" onclick="closeModal('addCategoryModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addCategoryForm">
+                <div class="form-group">
+                    <label for="categoryName">Name *</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <div class="form-group">
+                    <label for="categoryDescription">Description</label>
+                    <textarea id="categoryDescription" rows="2"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="categoryOrder">Display Order</label>
+                        <input type="number" id="categoryOrder" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="categoryActive" checked>
+                            <span>Active</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addCategoryModal')">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Category
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container">
+        <!-- Notifications will be added here -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/ui.js"></script>
+    <script src="/static/js/menu.js"></script>
+    <script src="/static/js/admin.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
